@@ -23,6 +23,14 @@ go run .\cmd\api
 `make migrate-up` uses `DB_MIGRATION_ADDR`, which defaults to `DB_CONNECTION`.
 The `migrate` CLI must be installed for migration targets.
 
+## Seed test data
+
+After applying migrations, run `make seed` from the backend directory to add
+three test users and eight listings with JPEG photos copied from `assets` into
+`PHOTO_DIR` (default `data/photos`). The command uses `DB_CONNECTION` and is
+safe to rerun; it does not overwrite existing database records or photo files.
+All seeded users use the password `testing123`.
+
 ## Docker
 
 These steps run PostgreSQL, apply the schema migrations, and launch the API
